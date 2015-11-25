@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import stateConfig from './deploy_state';
+import deployFromSettingsDirective from './deployfromsettings_directive';
 
 /**
  * Angular module for the deploy view.
@@ -25,4 +26,5 @@ export default angular.module(
                             'ngMaterial',
                             'ui.router',
                           ])
-    .config(stateConfig);
+    .config(stateConfig)
+    .directive('deployFromSettings', deployFromSettingsDirective);
