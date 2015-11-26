@@ -28,3 +28,7 @@ body {
   background-color: $body;
   height: 100%;
 }
+
+a {
+  text-decoration: inherit;
+}
