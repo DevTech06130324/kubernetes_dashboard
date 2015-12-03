@@ -15,12 +15,12 @@
 import ZerostateController from 'zerostate/zerostate_controller';
 
 describe('Main controller', () => {
-  let vm;
+  let ctrl;
 
-  beforeEach(inject(($timeout) => { vm = new ZerostateController($timeout); }));
+  beforeEach(angular.mock.inject(() => { ctrl = new ZerostateController(); }));
 
   it('should do something', () => {
-    expect(vm.learnMoreLinks).toEqual([
+    expect(ctrl.learnMoreLinks).toEqual([
       {title: 'Dashboard Tour', link: "#"},
       {title: 'Deploying your App', link: "#"},
       {title: 'Monitoring your App', link: "#"},
