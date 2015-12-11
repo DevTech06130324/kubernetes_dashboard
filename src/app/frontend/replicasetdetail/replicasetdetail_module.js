@@ -23,6 +23,7 @@ export default angular.module(
                           'kubernetesDashboard.replicaSetDetail',
                           [
                             'ngMaterial',
+                            'ngResource',
                             'ui.router',
                           ])
     .config(stateConfig);
