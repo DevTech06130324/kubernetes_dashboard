@@ -13,6 +13,7 @@
 // limitations under the License.
 
 import stateConfig from './replicasetdetail_state';
+import sortedHeaderDirective from './sortedheader_directive';
 
 /**
  * Angular module for the Replica Set details view.
@@ -26,4 +27,5 @@ export default angular.module(
                             'ngResource',
                             'ui.router',
                           ])
-    .config(stateConfig);
+    .config(stateConfig)
+    .directive('kdSortedHeader', sortedHeaderDirective);
