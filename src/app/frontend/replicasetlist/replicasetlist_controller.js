@@ -12,9 +12,6 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import {StateParams} from 'replicasetdetail/replicasetdetail_state';
-import {stateName} from 'replicasetdetail/replicasetdetail_state';
-
 /**
  * Controller for the replica set list view.
  *
@@ -22,24 +19,11 @@ import {stateName} from 'replicasetdetail/replicasetdetail_state';
  */
 export default class ReplicaSetListController {
   /**
-   * @param {!ui.router.$state} $state
    * @param {!backendApi.ReplicaSetList} replicaSets
    * @ngInject
    */
-  constructor($state, replicaSets) {
-    /** @export {!Array<backendApi.ReplicaSet>} */
+  constructor(replicaSets) {
+    /** @export {!Array<!backendApi.ReplicaSet>} */
     this.replicaSets = replicaSets.replicaSets;
-
-    /** @private {!ui.router.$state} */
-    this.state_ = $state;
-  }
-
-  /**
-   * @param {!backendApi.ReplicaSet} replicaSet
-   * @return {string}
-   * @export
-   */
-  getReplicaSetDetailHref(replicaSet) {
-    return this.state_.href(stateName, new StateParams(replicaSet.namespace, replicaSet.name));
   }
 }
