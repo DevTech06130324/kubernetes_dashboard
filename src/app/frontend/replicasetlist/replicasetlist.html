@@ -18,8 +18,7 @@ limitations under the License.
   <md-icon class="material-icons">add</md-icon>
 </md-button>
 
-<div layout="row" layout-wrap layout-margin layout-align="center center">
-  <div ng-repeat="replicaSet in ::ctrl.replicaSets">
-    <kd-replica-set-card replica-set="::replicaSet"></kd-replica-set-card>
-  </div>
-</div>
+<kd-replica-set-list-container>
+    <kd-replica-set-card ng-repeat="replicaSet in ::ctrl.replicaSets" replica-set="::replicaSet">
+    </kd-replica-set-card>
+</kd-replica-set-list-container>
