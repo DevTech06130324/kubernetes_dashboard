@@ -19,7 +19,7 @@ import relativeTimeFilter from './relativetime_filter';
  * Module containing common filters for the application.
  */
 export default angular.module(
-                          'kubernetesDashboard.common.flters',
+                          'kubernetesDashboard.common.filters',
                           [
                             'ngMaterial',
                           ])
