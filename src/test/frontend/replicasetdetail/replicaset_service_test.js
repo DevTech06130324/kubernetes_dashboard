@@ -20,49 +20,14 @@ describe('Replica set service', () => {
   /** @type {!md.$dialog} */
   let mdDialog;
   /** @type {!angular.$q} */
-  let q;
-  /** @type {!angular.$httpBackend} */
-  let httpBackend;
 
   beforeEach(() => {
     angular.mock.module(replicaSetDetailModule.name);
 
-    angular.mock.inject((kdReplicaSetService, $mdDialog, $q, $httpBackend) => {
+    angular.mock.inject((kdReplicaSetService, $mdDialog) => {
       service = kdReplicaSetService;
       mdDialog = $mdDialog;
-      q = $q;
-      httpBackend = $httpBackend;
     });
-  });
-
-  it('should show delete dialog and delete object', (doneFn) => {
-    // given
-    let deferred = q.defer();
-    spyOn(mdDialog, 'show').and.returnValue(deferred.promise);
-    httpBackend.when('DELETE', 'api/replicasets/foo-namespace/foo-name').respond({});
-
-    // when
-    let promise = service.showDeleteDialog('foo-namespace', 'foo-name');
-
-    // then
-    promise.then(doneFn, () => { doneFn(new Error()); });
-    deferred.resolve();
-    httpBackend.flush();
-  });
-
-  it('should show delete dialog and forward errors', (doneFn) => {
-    // given
-    let deferred = q.defer();
-    spyOn(mdDialog, 'show').and.returnValue(deferred.promise);
-    httpBackend.when('DELETE', 'api/replicasets/foo-namespace/foo-name').respond(404, 'Error');
-
-    // when
-    let promise = service.showDeleteDialog('foo-namespace', 'foo-name');
-
-    // then
-    promise.then(() => { doneFn(new Error()); }, doneFn);
-    deferred.resolve();
-    httpBackend.flush();
   });
 
   it('should show edit replicas dialog', () => {
