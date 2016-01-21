@@ -14,7 +14,7 @@
 
 import deployModule from 'deploy/deploy_module';
 
-describe('DeployFromSettings controller', () => {
+describe('Unique name directive', () => {
   /** @type {function(!angular.Scope):!angular.JQLite} */
   let compileFn;
   /** @type {!angular.Scope} */
