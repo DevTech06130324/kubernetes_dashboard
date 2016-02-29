@@ -19,7 +19,11 @@ describe('Zero state view', () => {
   let page;
 
   beforeEach(() => {
-    browser.get('#/replicationcontrollers/zerostate');
+    /**
+     * This will be valid when cluster is empty as zerostate is child of
+     * replicationcontrollers state and is shown only where there are no RCs to display.
+     */
+    browser.get('#/replicationcontrollers');
     page = new PageObject();
   });
 
