@@ -13,7 +13,7 @@
 // limitations under the License.
 
 import validateDirective from './validate_directive';
-import {TypeFactory} from './types/type_factory';
+import {ValidatorFactory} from './validator_factory';
 
 /**
  * Module containing validators for the application.
@@ -24,5 +24,5 @@ export default angular
         [
           'ngMaterial',
         ])
-    .service('kdTypeFactory', TypeFactory)
+    .service('kdValidatorFactory', ValidatorFactory)
     .directive('kdValidate', validateDirective);
