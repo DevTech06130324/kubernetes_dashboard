@@ -14,15 +14,13 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-<md-card class="kd-resource-card">
-  <md-card-content>
-    <div layout="row">
-      <ng-transclude ng-transclude-slot="status" class="kd-resource-card-status">
-      </ng-transclude>
-      <ng-transclude ng-transclude-slot="columns" layout="row" flex="grow">
-      </ng-transclude>
-    </div>
-    <ng-transclude ng-transclude-slot="footer">
+<div class="kd-resource-card" layout="column">
+  <div layout="row" class="kd-resource-card-columns-container" flex="grow">
+    <ng-transclude ng-transclude-slot="status" class="kd-resource-card-status" flex="none">
     </ng-transclude>
-  </md-card-content>
-</md-card>
+    <ng-transclude ng-transclude-slot="columns" class="kd-resource-card-columns-slot" flex="shrink">
+    </ng-transclude>
+  </div>
+  <ng-transclude ng-transclude-slot="footer" class="kd-resource-card-footer-slot">
+  </ng-transclude>
+</div>
