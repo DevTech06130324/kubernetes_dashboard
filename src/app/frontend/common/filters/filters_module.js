@@ -16,6 +16,7 @@ import coresFilter from './cores_filter';
 import memoryFilter from './memory_filter';
 import middleEllipsisFilter from './middleellipsis_filter';
 import relativeTimeFilter from './relativetime_filter';
+import appConfigModule from '../appconfig/appconfig_module';
 
 /**
  * Module containing common filters for the application.
@@ -25,6 +26,7 @@ export default angular
         'kubernetesDashboard.common.filters',
         [
           'ngMaterial',
+          appConfigModule.name,
         ])
     .filter('middleEllipsis', middleEllipsisFilter)
     .filter('kdMemory', memoryFilter)
