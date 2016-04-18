@@ -13,13 +13,40 @@
 // limitations under the License.
 
 /**
+ * Controller for the resource card component.
+ * @final
+ */
+export class ResourceCardColumnController {
+  /**
+   * @param {!angular.JQLite} $element
+   * @ngInject
+   */
+  constructor($element) {
+    /**
+     * Initialized from require just before $onInit is called.
+     * @export {!./resourcecardcolumns_component.ResourceCardColumnsController}
+     */
+    this.resourceCardColumnsCtrl;
+
+    /** @private {!angular.JQLite} */
+    this.element_ = $element;
+  }
+
+  /**
+   * @export
+   */
+  $onInit() { this.resourceCardColumnsCtrl.addAndSizeColumn(this.element_); }
+}
+
+/**
  * Resource card column component. See resource card for documentation.
  * @type {!angular.Component}
  */
 export const resourceCardColumnComponent = {
-  bindings: {
-    'size': '@',
-  },
   templateUrl: 'common/components/resourcecard/resourcecardcolumn.html',
   transclude: true,
+  require: {
+    'resourceCardColumnsCtrl': '^kdResourceCardColumns',
+  },
+  controller: ResourceCardColumnController,
 };
