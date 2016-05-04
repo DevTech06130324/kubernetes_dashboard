@@ -17,6 +17,7 @@
 .kd-content-card-content {
   background-color: $content-background;
   box-shadow:  $whiteframe-shadow-1dp;
+  padding-bottom: $baseline-grid;
   padding-top: $baseline-grid;
 }
 
@@ -25,10 +26,11 @@
 }
 
 .kd-content-card-content-title {
+  border-bottom: 1px solid $border;
   margin: 0;
+  padding-bottom: 2 * $baseline-grid;
 
   kd-title {
-    font-weight: 300;
-    padding: 2 * $baseline-grid;
+    font-weight: $light-font-weight;
   }
 }
