@@ -43,7 +43,7 @@ export default function stateConfig($stateProvider) {
       },
       [actionbarViewName]: {
         controller: ReplicationControllerListActionBarController,
-        controllerAs: 'ctrl',
+        controllerAs: '$ctrl',
         templateUrl: 'replicationcontrollerlist/replicationcontrollerlistactionbar.html',
       },
     },
