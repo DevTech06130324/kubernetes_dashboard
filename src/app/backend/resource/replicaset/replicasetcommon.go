@@ -17,30 +17,12 @@ package replicaset
 import (
 	"github.com/kubernetes/dashboard/resource/common"
 	"k8s.io/kubernetes/pkg/api"
-	"k8s.io/kubernetes/pkg/api/unversioned"
 	"k8s.io/kubernetes/pkg/apis/extensions"
-	"k8s.io/kubernetes/pkg/labels"
 )
-
-// getMatchingPods returns pods matching the given selector and namespace
-func getMatchingPods(labelSelector *unversioned.LabelSelector, namespace string,
-	pods []api.Pod) []api.Pod {
-
-	selector, _ := unversioned.LabelSelectorAsSelector(labelSelector)
-
-	var matchingPods []api.Pod
-	for _, pod := range pods {
-		if pod.ObjectMeta.Namespace == namespace &&
-			selector.Matches(labels.Set(pod.ObjectMeta.Labels)) {
-			matchingPods = append(matchingPods, pod)
-		}
-	}
-	return matchingPods
-}
 
 // getPodInfo returns aggregate information about replica set pods.
 func getPodInfo(resource *extensions.ReplicaSet,
-	pods []api.Pod) common.ControllerPodInfo {
+	pods []api.Pod) common.PodInfo {
 
 	return common.GetPodInfo(resource.Status.Replicas, resource.Spec.Replicas, pods)
 }

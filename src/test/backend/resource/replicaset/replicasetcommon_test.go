@@ -29,7 +29,7 @@ func TestGetReplicaSetPodInfo(t *testing.T) {
 	cases := []struct {
 		controller *extensions.ReplicaSet
 		pods       []api.Pod
-		expected   common.ControllerPodInfo
+		expected   common.PodInfo
 	}{
 		{
 			&extensions.ReplicaSet{
@@ -47,7 +47,7 @@ func TestGetReplicaSetPodInfo(t *testing.T) {
 					},
 				},
 			},
-			common.ControllerPodInfo{
+			common.PodInfo{
 				Current:  5,
 				Desired:  4,
 				Running:  1,

@@ -46,7 +46,7 @@ type ReplicaSet struct {
 	Labels map[string]string `json:"labels"`
 
 	// Aggregate information about pods belonging to this Replica Set.
-	Pods common.ControllerPodInfo `json:"pods"`
+	Pods common.PodInfo `json:"pods"`
 
 	// Container images of the Replica Set.
 	ContainerImages []string `json:"containerImages"`
@@ -79,7 +79,8 @@ func GetReplicaSetListFromChannels(channels *common.ResourceChannels) (
 	if err := <-channels.ReplicaSetList.Error; err != nil {
 		statusErr, ok := err.(*k8serrors.StatusError)
 		if ok && statusErr.ErrStatus.Reason == "NotFound" {
-			// TODO(bryk): Comment this.
+			// NotFound - this means that the server does not support Replica Set objects, which
+			// is fine.
 			return nil, nil
 		}
 		return nil, err
@@ -119,7 +120,8 @@ func getReplicaSetList(replicaSets []extensions.ReplicaSet,
 
 	for _, replicaSet := range replicaSets {
 
-		matchingPods := getMatchingPods(replicaSet.Spec.Selector, replicaSet.ObjectMeta.Namespace, pods)
+		matchingPods := common.GetMatchingPods(replicaSet.Spec.Selector,
+			replicaSet.ObjectMeta.Namespace, pods)
 		podInfo := getPodInfo(&replicaSet, matchingPods)
 
 		replicaSetList.ReplicaSets = append(replicaSetList.ReplicaSets,
