@@ -121,7 +121,7 @@ func TestGetReplicaSetListFromChannels(t *testing.T) {
 					Namespace:    "rs-namespace",
 					Labels:       map[string]string{"key": "value"},
 					CreationTime: unversioned.Unix(111, 222),
-					Pods: common.ControllerPodInfo{
+					Pods: common.PodInfo{
 						Current:  7,
 						Desired:  21,
 						Failed:   1,
