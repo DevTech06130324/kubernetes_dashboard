@@ -12,6 +12,7 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+import stateConfig from './podlist_stateconfig';
 import {podCardListComponent} from './podcardlist_component';
 
 /**
@@ -19,8 +20,11 @@ import {podCardListComponent} from './podcardlist_component';
  */
 export default angular
     .module(
-        'kubernetesDashboard.common.components.podsList',
+        'kubernetesDashboard.podsList',
         [
           'ngMaterial',
+          'ngResource',
+          'ui.router',
         ])
+    .config(stateConfig)
     .component('kdPodCardList', podCardListComponent);
