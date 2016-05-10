@@ -54,5 +54,9 @@ export const podCardListComponent = {
     'podList': '<',
     /** {!function({pod: !backendApi.Pod}): string} */
     'logsHrefFn': '&',
+    /** {boolean} */
+    'selectable': '<',
+    /** {boolean} */
+    'withStatuses': '<',
   },
 };

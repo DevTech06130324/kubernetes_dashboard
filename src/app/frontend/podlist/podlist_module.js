@@ -16,7 +16,9 @@ import stateConfig from './podlist_stateconfig';
 import {podCardListComponent} from './podcardlist_component';
 
 /**
- * Module containing endpoint components.
+ * Angular module for the Pods list view.
+ *
+ * The view shows Pods running in the cluster and allows to manage them.
  */
 export default angular
     .module(
