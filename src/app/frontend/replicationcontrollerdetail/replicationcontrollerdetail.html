@@ -21,7 +21,7 @@ limitations under the License.
         <kd-replication-controller-info replication-controller="::ctrl.replicationControllerDetail">
         </kd-replication-controller-info>
 
-        <kd-content-card ng-if="::ctrl.replicationControllerDetail.serviceList.services">
+        <kd-content-card ng-if="::ctrl.replicationControllerDetail.serviceList.services.length">
           <kd-title>Services</kd-title>
           <kd-content>
             <kd-service-card-list
@@ -40,8 +40,8 @@ limitations under the License.
         </kd-content-card>
       </md-tab>
       <md-tab label="Events">
-        <kd-replication-controller-events events="::ctrl.events">
-        </kd-replication-controller-events>
+        <kd-event-card-list events="::ctrl.events">
+        </kd-event-card-list>
       </md-tab>
     </md-tabs>
   </md-content>

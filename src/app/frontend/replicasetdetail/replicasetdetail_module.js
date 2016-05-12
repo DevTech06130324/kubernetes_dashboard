@@ -12,9 +12,11 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
-import filtersModule from 'common/filters/filters_module';
 import componentsModule from 'common/components/components_module';
+import eventsModule from 'events/events_module';
+import filtersModule from 'common/filters/filters_module';
 import stateConfig from './replicasetdetail_stateconfig';
+import {replicaSetInfoComponent} from './replicasetinfo_component';
 
 /**
  * Angular module for the Replica Set details view.
@@ -23,12 +25,14 @@ import stateConfig from './replicasetdetail_stateconfig';
  */
 export default angular
     .module(
-        'kubernetesDashboard.replicasetdetail',
+        'kubernetesDashboard.replicaSetDetail',
         [
           'ngMaterial',
           'ngResource',
           'ui.router',
           componentsModule.name,
           filtersModule.name,
+          eventsModule.name,
         ])
-    .config(stateConfig);
+    .config(stateConfig)
+    .component('kdReplicaSetInfo', replicaSetInfoComponent);
