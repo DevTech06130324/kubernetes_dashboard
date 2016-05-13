@@ -19,37 +19,7 @@ import (
 	"testing"
 
 	"k8s.io/kubernetes/pkg/api"
-	"k8s.io/kubernetes/pkg/api/unversioned"
 )
-
-func TestIsLabelSelectorMatching(t *testing.T) {
-	cases := []struct {
-		serviceSelector, replicationControllerSelector map[string]string
-		expected                                       bool
-	}{
-		{nil, nil, false},
-		{nil, map[string]string{}, false},
-		{map[string]string{}, nil, false},
-		{map[string]string{}, map[string]string{}, false},
-		{map[string]string{"app": "my-name"}, map[string]string{}, false},
-		{map[string]string{"app": "my-name", "version": "2"},
-			map[string]string{"app": "my-name", "version": "1.1"}, false},
-		{map[string]string{"app": "my-name", "env": "prod"},
-			map[string]string{"app": "my-name", "version": "1.1"}, false},
-		{map[string]string{"app": "my-name"}, map[string]string{"app": "my-name"}, true},
-		{map[string]string{"app": "my-name", "version": "1.1"},
-			map[string]string{"app": "my-name", "version": "1.1"}, true},
-		{map[string]string{"app": "my-name"},
-			map[string]string{"app": "my-name", "version": "1.1"}, true},
-	}
-	for _, c := range cases {
-		actual := IsLabelSelectorMatching(c.serviceSelector, c.replicationControllerSelector)
-		if actual != c.expected {
-			t.Errorf("isLabelSelectorMatching(%+v, %+v) == %+v, expected %+v",
-				c.serviceSelector, c.replicationControllerSelector, actual, c.expected)
-		}
-	}
-}
 
 func TestGetPodInfo(t *testing.T) {
 	cases := []struct {
@@ -83,45 +53,6 @@ func TestGetPodInfo(t *testing.T) {
 		if !reflect.DeepEqual(actual, c.expected) {
 			t.Errorf("getPodInfo(%#v, %#v, %#v) == \n%#v\nexpected \n%#v\n",
 				c.current, c.desired, c.pods, actual, c.expected)
-		}
-	}
-}
-
-func TestGetMatchingPods(t *testing.T) {
-	cases := []struct {
-		labelSelector *unversioned.LabelSelector
-		namespace     string
-		pods          []api.Pod
-		expected      []api.Pod
-	}{
-		{nil, api.NamespaceDefault, nil, nil},
-		{nil, api.NamespaceDefault, []api.Pod{}, nil},
-		{nil, api.NamespaceDefault, []api.Pod{{}}, nil},
-		{&unversioned.LabelSelector{}, api.NamespaceDefault, []api.Pod{{
-			ObjectMeta: api.ObjectMeta{Labels: map[string]string{"foo": "bar"}},
-		}}, nil},
-		{
-			&unversioned.LabelSelector{},
-			api.NamespaceDefault,
-			[]api.Pod{{
-				ObjectMeta: api.ObjectMeta{
-					Labels:    map[string]string{"foo": "bar"},
-					Namespace: api.NamespaceDefault,
-				},
-			}},
-			[]api.Pod{{
-				ObjectMeta: api.ObjectMeta{
-					Labels:    map[string]string{"foo": "bar"},
-					Namespace: api.NamespaceDefault,
-				},
-			}},
-		},
-	}
-	for _, c := range cases {
-		actual := GetMatchingPods(c.labelSelector, c.namespace, c.pods)
-		if !reflect.DeepEqual(actual, c.expected) {
-			t.Errorf("GetMatchingPods(%+v, %+v, %+v) == %+v, expected %+v",
-				c.labelSelector, c.namespace, c.pods, actual, c.expected)
 		}
 	}
 }
