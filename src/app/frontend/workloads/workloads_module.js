@@ -14,6 +14,7 @@
 
 import componentsModule from 'common/components/components_module';
 import deploymentListModule from 'deploymentlist/deploymentlist_module';
+import daemonSetListModule from 'daemonsetlist/daemonsetlist_module';
 import filtersModule from 'common/filters/filters_module';
 import replicationControllerListModule from 'replicationcontrollerlist/replicationcontrollerlist_module';
 import replicaSetListModule from 'replicasetlist/replicasetlist_module';
@@ -35,5 +36,6 @@ export default angular
           replicationControllerListModule.name,
           replicaSetListModule.name,
           deploymentListModule.name,
+          daemonSetListModule.name,
         ])
     .config(stateConfig);
