@@ -40,7 +40,7 @@ describe('Replica Set card', () => {
     expect(ctrl.getReplicaSetDetailHref()).toEqual('#/replicaset/foo-namespace/foo-name');
   });
 
-  it('should return true when at least one replication controller pod has warning', () => {
+  it('should return true when at least one replica set controller pod has warning', () => {
     // given
     ctrl.replicaSet = {
       pods: {
@@ -55,7 +55,7 @@ describe('Replica Set card', () => {
     expect(ctrl.hasWarnings()).toBeTruthy();
   });
 
-  it('should return false when there are no errors related to replication controller pods', () => {
+  it('should return false when there are no errors related to replica set controller pods', () => {
     // given
     ctrl.replicaSet = {
       pods: {
@@ -83,7 +83,7 @@ describe('Replica Set card', () => {
        expect(ctrl.isSuccess()).toBe(false);
      });
 
-  it('should return false when there is warning related to replication controller pods', () => {
+  it('should return false when there is warning related to replica set controller pods', () => {
     // given
     ctrl.replicaSet = {
       pods: {

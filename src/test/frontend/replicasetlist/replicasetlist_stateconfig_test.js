@@ -18,7 +18,7 @@ import {resolveReplicaSets} from 'replicasetlist/replicasetlist_stateconfig';
 describe('StateConfig for replication controller list', () => {
   beforeEach(() => { angular.mock.module(replicaSetListModule.name); });
 
-  it('should resolve replication controllers', angular.mock.inject(($q) => {
+  it('should resolve replica set controllers', angular.mock.inject(($q) => {
     let promise = $q.defer().promise;
 
     let resource = jasmine.createSpy('$resource');

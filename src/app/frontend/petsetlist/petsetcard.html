@@ -1,0 +1,74 @@
+<!--
+Copyright 2015 Google Inc. All Rights Reserved.
+
+Licensed under the Apache License, Version 2.0 (the "License");
+you may not use this file except in compliance with the License.
+You may obtain a copy of the License at
+
+    http://www.apache.org/licenses/LICENSE-2.0
+
+Unless required by applicable law or agreed to in writing, software
+distributed under the License is distributed on an "AS IS" BASIS,
+WITHOUT WARRANTIES OR CONDITIONS OF ANY KIND, either express or implied.
+See the License for the specific language governing permissions and
+limitations under the License.
+-->
+
+<kd-resource-card object-meta="$ctrl.petSet.objectMeta" type-meta="$ctrl.petSet.typeMeta">
+  <kd-resource-card-status layout="row">
+    <md-icon class="material-icons kd-error" ng-if="::$ctrl.hasWarnings()">
+      error
+      <md-tooltip md-direction="right">{{::$ctrl.i18n.MSG_PET_SET_CARD_TOOLTIP_ERROR}}</md-tooltip>
+    </md-icon>
+    <md-icon class="material-icons" ng-if="::$ctrl.isPending()">
+      timelapse
+      <md-tooltip md-direction="right">
+        {{::$ctrl.i18n.MSG_PET_SET_CARD_TOOLTIP_PENDING}}
+      </md-tooltip>
+    </md-icon>
+    <md-icon class="material-icons kd-success" ng-if="::$ctrl.isSuccess()">
+      beenhere
+    </md-icon>
+  </kd-resource-card-status>
+  <kd-resource-card-columns>
+    <kd-resource-card-column>
+      <div>
+        <a ng-href="{{::$ctrl.getPetSetDetailHref()}}" class="kd-middle-ellipsised-link">
+          <kd-middle-ellipsis display-string="{{$ctrl.petSet.objectMeta.name}}">
+          </kd-middle-ellipsis>
+        </a>
+      </div>
+    </kd-resource-card-column>
+    <kd-resource-card-column>
+      <kd-labels labels="::$ctrl.petSet.objectMeta.labels"></kd-labels>
+    </kd-resource-card-column>
+    <kd-resource-card-column>
+      <span class="kd-petse-card-pods-stat">
+        {{::$ctrl.petSet.pods.running}} /
+        {{::$ctrl.petSet.pods.desired}}
+      </span>
+    </kd-resource-card-column>
+    <kd-resource-card-column>
+      {{::$ctrl.petSet.objectMeta.creationTimestamp | relativeTime}}
+      <md-tooltip>
+        Created at {{::$ctrl.petSet.objectMeta.creationTimestamp | date:'short'}}
+      </md-tooltip>
+    </kd-resource-card-column>
+    <kd-resource-card-column>
+      <div ng-repeat="image in ::$ctrl.petSet.containerImages track by $index">
+        <kd-middle-ellipsis display-string="{{::image}}"></kd-middle-ellipsis>
+      </div>
+    </kd-resource-card-column>
+    <kd-resource-card-column class="kd-row-layout-column kd-icon-column">
+      <kd-resource-card-menu>
+        <kd-resource-card-delete-menu-item resource-kind-name="Pet Set">
+        </kd-resource-card-delete-menu-item>
+      </kd-resource-card-menu>
+    </kd-resource-card-column>
+  </kd-resource-card-columns>
+  <kd-resource-card-footer ng-if="::$ctrl.hasWarnings()">
+      <div ng-repeat="warning in ::$ctrl.petSet.pods.warnings">
+        <span class="kd-error">{{::warning.message}}</span>
+      </div>
+  </kd-resource-card-footer>
+</kd-resource-card>
