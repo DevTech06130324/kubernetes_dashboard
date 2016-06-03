@@ -19,7 +19,7 @@ describe('Replica Set Detail controller', () => {
 
   beforeEach(() => { angular.mock.module(replicaSetDetailModule.name); });
 
-  it('should initialize replication controllers', angular.mock.inject(($controller) => {
+  it('should initialize replica set controller', angular.mock.inject(($controller) => {
     let data = {};
     /** @type {!ReplicaSetDetailController} */
     let ctrl = $controller(ReplicaSetDetailController, {replicaSetDetail: data});
