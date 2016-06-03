@@ -16,6 +16,7 @@ import componentsModule from 'common/components/components_module';
 import chromeModule from 'chrome/chrome_module';
 import deploymentListModule from 'deploymentlist/deploymentlist_module';
 import daemonSetListModule from 'daemonsetlist/daemonsetlist_module';
+import jobListModule from 'joblist/joblist_module';
 import filtersModule from 'common/filters/filters_module';
 import petSetListModule from 'petsetlist/petsetlist_module';
 import replicationControllerListModule from 'replicationcontrollerlist/replicationcontrollerlist_module';
@@ -34,6 +35,7 @@ export default angular.module('kubernetesDashboard.workloads',
                                 filtersModule.name,
                                 componentsModule.name,
                                 chromeModule.name,
+                                jobListModule.name,
                                 replicationControllerListModule.name,
                                 replicaSetListModule.name,
                                 deploymentListModule.name,
