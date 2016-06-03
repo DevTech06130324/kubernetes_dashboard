@@ -25,5 +25,6 @@ export default angular
           'ngMaterial',
           'ui.router',
           'ngResource',
+          'ng.jsoneditor',
         ])
     .service('kdResourceVerberService', VerberService);

@@ -27,9 +27,6 @@ export class DeleteResourceController {
    * @ngInject
    */
   constructor($mdDialog, $resource, resourceKindName, typeMeta, objectMeta) {
-    /** @export {string} */
-    this.resourceKindName = resourceKindName;
-
     /** @private {!backendApi.TypeMeta} */
     this.typeMeta_ = typeMeta;
 
@@ -41,6 +38,9 @@ export class DeleteResourceController {
 
     /** @private {!angular.$resource} */
     this.resource_ = $resource;
+
+    /** @export */
+    this.i18n = i18n(resourceKindName);
   }
 
   /**
@@ -58,4 +58,20 @@ export class DeleteResourceController {
    * @export
    */
   cancel() { this.mdDialog_.cancel(); }
+}
+
+/**
+ * @param {string} resourceKindName
+ * @return {!Object}
+ */
+function i18n(resourceKindName) {
+  return {
+    /** @export @desc Title for a delete resource dialog */
+    MSG_DELETE_RESOURCE_DIALOG_TITLE:
+        goog.getMsg('Delete a {$resourceKindName}', {'resourceKindName': resourceKindName}),
+    /** @export @desc Label for cancel button */
+    MSG_DELETE_RESOURCE_DIALOG_CANCEL: goog.getMsg('Cancel'),
+    /** @export @desc Label for delete button */
+    MSG_DELETE_RESOURCE_DIALOG_DELETE: goog.getMsg('Delete'),
+  };
 }
