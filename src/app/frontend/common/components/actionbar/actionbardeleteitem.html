@@ -14,8 +14,7 @@ See the License for the specific language governing permissions and
 limitations under the License.
 -->
 
-<md-button ng-class="$ctrl.buttonClasses"
-           ng-click="$ctrl.remove()">
+<md-button class="md-icon-button" ng-click="$ctrl.remove()">
   <md-icon class="kd-actionbar-icon-button">delete</md-icon>
   <md-tooltip md-direction="bottom">
     {{::$ctrl.getDeleteTooltip()}}

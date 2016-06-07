@@ -12,10 +12,13 @@
 // See the License for the specific language governing permissions and
 // limitations under the License.
 
+@import '../../variables';
 
 .kd-json-edit-dialog-content {
   display: flex;
   flex-direction: column;
+  min-height: $layout-breakpoint-xs / 2;
+  min-width: $layout-breakpoint-xs / 2;
 }
 
 .kd-json-edit-editor {

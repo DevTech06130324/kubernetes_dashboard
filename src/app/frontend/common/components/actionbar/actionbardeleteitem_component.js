@@ -35,9 +35,6 @@ export class ActionbarDeleteItemController {
     /** @export {!backendApi.ObjectMeta} Initialized from a binding. */
     this.objectMeta;
 
-    /** @export {boolean} Initialized from a binding. */
-    this.buttonClasses;
-
     /** @private {!./../../resource/verber_service.VerberService} */
     this.kdResourceVerberService_ = kdResourceVerberService;
 
@@ -88,9 +85,7 @@ export const actionbarDeleteItemComponent = {
     'resourceKindName': '@',
     'typeMeta': '<',
     'objectMeta': '<',
-    'buttonClasses': '@',
   },
   bindToController: true,
-  replace: true,
   controller: ActionbarDeleteItemController,
 };
