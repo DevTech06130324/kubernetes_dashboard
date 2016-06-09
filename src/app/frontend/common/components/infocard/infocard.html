@@ -15,7 +15,7 @@ limitations under the License.
 -->
 
 <kd-content-card>
-  <kd-title ng-transclude="header"></kd-title>
+  <div ng-if="$ctrl.isHeaderFilled()"><kd-title ng-transclude="header"></kd-title></div>
   <kd-content>
     <div layout="column">
       <div class="kd-info-card-section" ng-transclude="section" layout="row" layout-padding>
