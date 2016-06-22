@@ -26,4 +26,10 @@ export class PetSetListController {
     /** @export {!Array<!backendApi.PetSet>} */
     this.petSets = petSets.petSets;
   }
+
+  /**
+   * @return {boolean}
+   * @export
+   */
+  shouldShowZeroState() { return this.petSets.length === 0; }
 }
