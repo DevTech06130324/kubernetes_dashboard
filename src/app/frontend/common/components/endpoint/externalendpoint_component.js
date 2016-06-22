@@ -20,7 +20,7 @@
 export const externalEndpointComponent = {
   templateUrl: 'common/components/endpoint/externalendpoint.html',
   bindings: {
-    /** {backendApi.Endpoint} */
-    'endpoint': '<',
+    /** {!Array<!backendApi.Endpoint>} */
+    'endpoints': '<',
   },
 };
