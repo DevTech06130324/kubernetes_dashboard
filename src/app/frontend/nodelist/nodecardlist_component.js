@@ -55,7 +55,4 @@ const i18n = {
   /** @export {string} @desc Label 'Age' which appears as a column label in the
       table of nodes (node list view). */
   MSG_NODE_LIST_AGE_LABEL: goog.getMsg('Age'),
-  /** @export {string} @desc Label 'Images' which appears as a column label in the
-      table of nodes (node list view). */
-  MSG_NODE_LIST_IMAGES_LABEL: goog.getMsg('Images'),
 };
