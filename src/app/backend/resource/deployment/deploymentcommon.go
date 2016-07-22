@@ -17,11 +17,17 @@ package deployment
 import (
 	"github.com/kubernetes/dashboard/src/app/backend/resource/common"
 
-	"k8s.io/kubernetes/pkg/api"
 	"k8s.io/kubernetes/pkg/apis/extensions"
 )
 
-// getPodInfo returns aggregate information about deployment pods.
-func getPodInfo(resource *extensions.Deployment, pods []api.Pod) common.PodInfo {
-	return common.GetPodInfo(resource.Status.Replicas, resource.Spec.Replicas, pods)
+func paginate(deployments []extensions.Deployment,
+	pQuery *common.PaginationQuery) []extensions.Deployment {
+	startIndex, endIndex := pQuery.GetPaginationSettings(len(deployments))
+
+	// Return all items if provided settings do not meet requirements
+	if !pQuery.CanPaginate(len(deployments), startIndex) {
+		return deployments
+	}
+
+	return deployments[startIndex:endIndex]
 }

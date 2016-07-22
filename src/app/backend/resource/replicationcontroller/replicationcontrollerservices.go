@@ -43,6 +43,5 @@ func GetReplicationControllerServices(client client.Interface, pQuery *common.Pa
 
 	matchingServices := common.FilterNamespacedServicesBySelector(services.Items, namespace,
 		replicationController.Spec.Selector)
-	serviceList := service.CreateServiceList(matchingServices, pQuery)
-	return &serviceList, nil
+	return service.CreateServiceList(matchingServices, pQuery), nil
 }
