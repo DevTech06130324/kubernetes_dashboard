@@ -16,13 +16,27 @@ import configMapListModule from 'configmaplist/configmaplist_module';
 describe('Config Map card list', () => {
   /** @type {!configmaplist/configmapcard_component.ConfigMapCardListController} */
   let ctrl;
+  /**
+   * @type {!./../common/namespace/namespace_service.NamespaceService}
+   */
+  let data;
 
   beforeEach(() => {
     angular.mock.module(configMapListModule.name);
 
-    angular.mock.inject(($componentController, $rootScope) => {
-      ctrl = $componentController('kdConfigMapCardList', {$scope: $rootScope});
+    angular.mock.inject(($componentController, $rootScope, kdNamespaceService) => {
+      /** @type {!./../common/namespace/namespace_service.NamespaceService} */
+      data = kdNamespaceService;
+      /** @type {!ConfigMapCardListController} */
+      ctrl = $componentController(
+          'kdConfigMapCardList', {$scope: $rootScope, kdNamespaceService_: data}, {});
     });
+  });
+
+  it('should instantiate the controller properly', () => { expect(ctrl).not.toBeUndefined(); });
+
+  it('should return the value from Namespace service', () => {
+    expect(ctrl.areMultipleNamespacesSelected()).toBe(data.areMultipleNamespacesSelected());
   });
 
   it('should init i18n', () => { expect(ctrl.i18n).not.toBeUndefined(); });
