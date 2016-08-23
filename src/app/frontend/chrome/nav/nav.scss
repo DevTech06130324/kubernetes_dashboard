@@ -16,6 +16,32 @@
 
 .kd-nav {
   background-color: initial;
+  font-size: $body-font-size-base;
   height: 100%;
   overflow: hidden;
+  overflow-y: auto;
+  white-space: nowrap;
+  width: 30 * $baseline-grid;
+
+  &.md-closed {
+    &.md-locked-open-add-active {
+      min-width: 30 * $baseline-grid;
+      width: 30 * $baseline-grid;
+    }
+  }
+
+  // Next two rules are to only show the scrollbar on hover, but always enable scrolling.
+  &:hover {
+    overflow-y: scroll;
+  }
+
+  &:not(:hover) {
+    &::-webkit-scrollbar-thumb {
+      background-color: transparent;
+    }
+  }
+}
+
+.kd-nav-group {
+  margin-right: $baseline-grid;
 }
