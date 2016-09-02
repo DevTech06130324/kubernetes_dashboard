@@ -17,11 +17,12 @@ import {stateName} from 'secretdetail/detail_state';
 
 class SecretCardController {
   /**
+   * @param {!./../common/namespace/namespace_service.NamespaceService} kdNamespaceService
    * @param {!angular.$interpolate} $interpolate
    * @param {!ui.router.$state} $state
    * @ngInject
    */
-  constructor($interpolate, $state) {
+  constructor($interpolate, $state, kdNamespaceService) {
     /** @export {!backendApi.Secret} Secret initialised from a bindig. */
     this.secret;
 
@@ -30,6 +31,9 @@ class SecretCardController {
 
     /** @private {!ui.router.$state} */
     this.state_ = $state;
+
+    /** @private {!./../common/namespace/namespace_service.NamespaceService} */
+    this.kdNamespaceService_ = kdNamespaceService;
   }
 
   /**
@@ -42,7 +46,7 @@ class SecretCardController {
     /** @type {string} @desc Tooltip 'Started at [some date]' showing the exact start time of
      * the secret.*/
     let MSG_SECRET_LIST_STARTED_AT_TOOLTIP =
-        goog.getMsg('Started at {$startDate} UTC', {'startDate': filter({'date': startDate})});
+        goog.getMsg('Created at {$startDate} UTC', {'startDate': filter({'date': startDate})});
     return MSG_SECRET_LIST_STARTED_AT_TOOLTIP;
   }
 
@@ -53,6 +57,14 @@ class SecretCardController {
   getSecretDetailHref() {
     return this.state_.href(
         stateName, new StateParams(this.secret.objectMeta.namespace, this.secret.objectMeta.name));
+  }
+
+  /**
+   * @return {boolean}
+   * @export
+   */
+  areMultipleNamespacesSelected() {
+    return this.kdNamespaceService_.areMultipleNamespacesSelected();
   }
 }
 

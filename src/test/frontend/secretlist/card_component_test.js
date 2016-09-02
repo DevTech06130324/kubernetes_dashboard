@@ -28,7 +28,13 @@ describe('Secret card', () => {
     });
   });
 
+  it('should handle multiple namespaces', () => {
+    expect(ctrl.areMultipleNamespacesSelected()).toBe(false);
+    spyOn(ctrl.kdNamespaceService_, 'areMultipleNamespacesSelected').and.returnValue(true);
+    expect(ctrl.areMultipleNamespacesSelected()).toBe(true);
+  });
+
   it('should format the "secret start date" tooltip correctly', () => {
-    expect(ctrl.getStartedAtTooltip('2016-06-06T09:13:12Z')).toBe('Started at 6/6/16 09:13 UTC');
+    expect(ctrl.getStartedAtTooltip('2016-06-06T09:13:12Z')).toBe('Created at 6/6/16 09:13 UTC');
   });
 });
