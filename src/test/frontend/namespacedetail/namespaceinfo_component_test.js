@@ -15,10 +15,7 @@
 import namespaceDetailModule from 'namespacedetail/namespacedetail_module';
 
 describe('Namespace Info controller', () => {
-  /**
-   * Namespace Info controller.
-   * @type {!NamespaceInfoController}
-   */
+  /** @type {!NamespaceInfoController} */
   let ctrl;
 
   beforeEach(() => {
@@ -36,9 +33,4 @@ describe('Namespace Info controller', () => {
   it('should instantiate the controller properly', () => {
     expect(ctrl).not.toBeUndefined();
   });
-
-  it('should format the "created at" tooltip correctly', () => {
-    expect(ctrl.getCreatedAtTooltip('2016-06-06T09:13:12Z')).toMatch('Created at 6/[56]/16.*');
-  });
-
 });
