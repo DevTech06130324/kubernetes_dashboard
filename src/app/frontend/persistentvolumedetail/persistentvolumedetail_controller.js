@@ -23,13 +23,5 @@ export class PersistentVolumeDetailController {
   constructor(persistentVolumeDetail) {
     /** @export {!backendApi.PersistentVolumeDetail} */
     this.persistentVolumeDetail = persistentVolumeDetail;
-
-    /** @export */
-    this.i18n = i18n;
   }
 }
-
-const i18n = {
-  /** @export {string} @desc Persistent volume info details section name. */
-  MSG_PERSISTENT_VOLUME_INFO_DATA_SECTION: goog.getMsg('Data'),
-};

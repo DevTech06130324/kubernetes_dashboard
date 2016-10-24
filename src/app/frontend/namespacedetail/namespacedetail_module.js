@@ -16,6 +16,7 @@ import chromeModule from 'chrome/chrome_module';
 import componentsModule from 'common/components/components_module';
 import filtersModule from 'common/filters/filters_module';
 import eventsModule from 'events/events_module';
+import resourceQuotasModule from 'resourcequotadetail/resourcequotadetail_module';
 
 import stateConfig from './namespacedetail_stateconfig';
 import {namespaceInfoComponent} from './namespaceinfo_component';
@@ -37,6 +38,7 @@ export default angular
           chromeModule.name,
           filtersModule.name,
           eventsModule.name,
+          resourceQuotasModule.name,
         ])
     .config(stateConfig)
     .component('kdNamespaceInfo', namespaceInfoComponent)
