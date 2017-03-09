@@ -21,8 +21,11 @@ export class ThirdPartyResourceDetailController {
   /**
    * @ngInject
    */
-  constructor(tprDetail) {
+  constructor(tprDetail, kdThirdPartyResourceObjectsResource) {
     /** @export {!backendApi.ThirdPartyResource} */
     this.tprDetail = tprDetail;
+
+    /** @export {!angular.Resource} */
+    this.tprObjectsResource = kdThirdPartyResourceObjectsResource;
   }
 }
