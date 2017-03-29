@@ -33,7 +33,7 @@ export default function stateConfig($stateProvider) {
 }
 
 /**
- * Config state object for the Ingress abstract state.
+ * Config state object for the Replica Set abstract state.
  *
  * @type {!ui.router.StateConfig}
  */
