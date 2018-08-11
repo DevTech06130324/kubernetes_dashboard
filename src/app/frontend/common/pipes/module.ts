@@ -17,9 +17,10 @@ import {NgModule} from '@angular/core';
 import {CoreFormatter} from './coreformatter';
 import {MemoryFormatter} from './memoryformatter';
 import {RelativeTimeFormatter} from './relativetime';
+import {SafeHtmlFormatter} from './safehtml';
 
 @NgModule({
-  declarations: [MemoryFormatter, CoreFormatter, RelativeTimeFormatter],
-  exports: [MemoryFormatter, CoreFormatter, RelativeTimeFormatter],
+  declarations: [MemoryFormatter, CoreFormatter, RelativeTimeFormatter, SafeHtmlFormatter],
+  exports: [MemoryFormatter, CoreFormatter, RelativeTimeFormatter, SafeHtmlFormatter],
 })
 export class PipesModule {}

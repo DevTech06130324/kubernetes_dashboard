@@ -39,10 +39,6 @@ export class ScaleableResourceDetailActionbar implements OnInit {
     this.resourceMetaSubscription_.unsubscribe();
   }
 
-  viewLogs(): void {
-    // TODO
-  }
-
   scale(): void {
     // TODO
   }
