@@ -25,6 +25,18 @@
     &:last-child {
       padding-left: 4 * $baseline-grid;
     }
+
+    &:first-child {
+      max-width: 48.5%;
+    }
+  }
+}
+
+@media (max-width: 959px) {
+  .kd-help-section ::ng-deep > {
+    * {
+      &:first-child { max-width: 100%; }
+    }
   }
 }
 
