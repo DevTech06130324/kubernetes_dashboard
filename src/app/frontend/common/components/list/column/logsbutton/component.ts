@@ -37,7 +37,7 @@ export class LogsButtonComponent implements ActionColumn {
     this.typeMeta = typeMeta;
   }
 
-  getLogsHref(): string {
+  getHref(): string {
     return this._state.href(
         logsState.name,
         new LogsStateParams(this.objectMeta.namespace, this.objectMeta.name, this.typeMeta.kind));
