@@ -32,9 +32,13 @@ export class AuthGuard implements CanActivate {
       .pipe(first())
       .pipe(
         switchMap((loginStatus: LoginStatus) => {
-          if (!this.authService_.isAuthenticated(loginStatus)) {
+          if (
+            this.authService_.isAuthenticationEnabled(loginStatus) &&
+            !this.authService_.isAuthenticated(loginStatus)
+          ) {
             return this.router_.navigate(['login']);
           }
+
           return Observable.of(true);
         })
       )
