@@ -249,5 +249,6 @@ func CreateHeapsterClient(host string, k8sClient kubernetes.Interface) (
 	}
 	log.Printf("Creating remote Heapster client for %s", host)
 	c := remoteHeapsterClient{client: restClient.CoreV1().RESTClient()}
+
 	return heapsterClient{client: c}, nil
 }
