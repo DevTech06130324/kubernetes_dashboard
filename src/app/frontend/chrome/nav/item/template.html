@@ -17,6 +17,7 @@ limitations under the License.
 <a mat-button
    class="kd-nav-item-button"
    [routerLink]="state"
+   [routerLinkActiveOptions]="{exact: exact}"
    queryParamsHandling="preserve"
    [routerLinkActive]="['kd-nav-item-button-active']">
   <ng-content></ng-content>
