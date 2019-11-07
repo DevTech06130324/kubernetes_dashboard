@@ -20,7 +20,7 @@ import (
 	k8sClient "k8s.io/client-go/kubernetes"
 )
 
-// RoleDetail contains Cron Job details.
+// RoleDetail contains Role details.
 type RoleDetail struct {
 	// Extends list item structure.
 	Role `json:",inline"`
