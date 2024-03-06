@@ -12,7 +12,8 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-{{ if .Values.metricsScraper.enabled }}
+{{- if and .Values.metricsScraper.enabled (eq .Values.app.mode "dashboard") }}
+
 kind: Deployment
 apiVersion: apps/v1
 metadata:
@@ -24,12 +25,10 @@ metadata:
     app.kubernetes.io/name: {{ template "kubernetes-dashboard.name" . }}-{{ .Values.metricsScraper.role }}
     app.kubernetes.io/version: {{ .Values.metricsScraper.image.tag }}
     app.kubernetes.io/component: {{ .Values.metricsScraper.role }}
-  # TODO: dashboard-metrics-scraper name is currently hardcoded into the API.
-  # Use same name pattern as for other deployments when this will be configurable via the API.
-  name: kubernetes-dashboard-{{ .Values.metricsScraper.role }}
+  name: {{ template "kubernetes-dashboard.metrics-scraper.name" . }}
 spec:
-  replicas: {{ .Values.app.scaling.replicas }}
-  revisionHistoryLimit: {{ .Values.app.scaling.revisionHistoryLimit }}
+  replicas: {{ .Values.metricsScraper.scaling.replicas }}
+  revisionHistoryLimit: {{ .Values.metricsScraper.scaling.revisionHistoryLimit }}
   selector:
     matchLabels:
       {{- include "kubernetes-dashboard.matchLabels" . | nindent 6 }}
@@ -83,6 +82,14 @@ spec:
           livenessProbe:
           {{ toYaml . | nindent 12 }}
           {{- end }}
+
+      {{- with .Values.app.image.pullSecrets }}
+      imagePullSecrets:
+      {{- range . }}
+        - name: {{ . }}
+      {{- end }}
+      {{- end }}
+
       {{- with .Values.app.security.securityContext }}
       securityContext:
       {{ toYaml . | nindent 8 }}
@@ -93,12 +100,14 @@ spec:
       {{ toYaml . | nindent 8 }}
       {{- end }}
 
-      {{- with .Values.metricsScraper.nodeSelector }}
+      {{- if or .Values.metricsScraper.nodeSelector .Values.app.scheduling.nodeSelector }}
       nodeSelector:
+      {{- with .Values.metricsScraper.nodeSelector }}
       {{ toYaml . | nindent 8 }}
       {{- end }}
       {{- with .Values.app.scheduling.nodeSelector }}
       {{ toYaml . | nindent 8 }}
+      {{- end }}
       {{- end }}
 
       {{- with .Values.app.tolerations }}
@@ -106,5 +115,10 @@ spec:
       {{ toYaml . | nindent 8 }}
       {{- end }}
 
-      serviceAccountName: {{ template "kubernetes-dashboard.fullname" . }}
+      {{- with .Values.app.affinity }}
+      affinity:
+      {{ toYaml . | nindent 8 }}
+      {{- end }}
+
+      serviceAccountName: {{ template "kubernetes-dashboard.fullname" . }}-{{ .Values.metricsScraper.role }}
 {{ end }}
